@@ -1,0 +1,51 @@
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowpilot"
+version = "0.1.0"
+description = "Intelligent Logistics and Shipment Monitoring Platform"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]",
+    "alembic",
+    "pydantic-settings",
+    "pyjwt",
+    "pwdlib[argon2]",
+    "email-validator",
+    "httpx",
+    "redis",
+    "celery[redis]",
+    "python-multipart",
+    "easypost",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "fakeredis",
+    "ruff",
+    "httpx",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
